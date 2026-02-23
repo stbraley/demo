@@ -1,0 +1,169 @@
+<section class="dashboard-page">
+  <div class="container">
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <h1 class="dash-title">Dashboard</h1>
+        <p class="dash-subtitle">Here's what's happening with your analytics today.</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn-secondary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 10l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Export
+        </button>
+        <button class="btn btn-primary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          New Report
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-card" [class.no-hover]="stat.noHover">
+          <div class="stat-header">
+            <span class="stat-icon">{{ stat.icon }}</span>
+            <span class="stat-change" [class.positive]="stat.positive" [class.negative]="!stat.positive">
+              {{ stat.change }}
+            </span>
+          </div>
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+          <div class="stat-sparkline">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0,25 Q10,20 20,22 T40,15 T60,18 T80,8 T100,12" fill="none" stroke="var(--primary)" stroke-width="2" opacity="0.5"/>
+              <path d="M0,25 Q10,20 20,22 T40,15 T60,18 T80,8 T100,12 V30 H0 Z" fill="url(#sparkGrad)" opacity="0.1"/>
+              <defs>
+                <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--primary)"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Main Grid -->
+    <div class="dash-grid">
+      <!-- Chart Area -->
+      <div class="dash-card chart-card">
+        <div class="card-header">
+          <div>
+            <h3>Revenue Overview</h3>
+            <p class="card-subtitle">Monthly revenue for the current year</p>
+          </div>
+          <div class="chart-tabs">
+            <button class="chart-tab active">Revenue</button>
+            <button class="chart-tab">Users</button>
+            <button class="chart-tab">Sessions</button>
+          </div>
+        </div>
+        <div class="chart-area">
+          <div class="chart-y-axis">
+            <span>100K</span>
+            <span>75K</span>
+            <span>50K</span>
+            <span>25K</span>
+            <span>0</span>
+          </div>
+          <div class="chart-bars">
+            @for (value of chartData; track $index) {
+              <div class="chart-bar-group">
+                <div class="chart-bar-container">
+                  <div class="chart-bar" [style.height.%]="value">
+                    <div class="chart-bar-tooltip">{{ value }}K</div>
+                  </div>
+                </div>
+                <span class="chart-label">{{ chartMonths[$index] }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="dash-card activity-card">
+        <div class="card-header">
+          <h3>Recent Activity</h3>
+          <a class="card-link">View all</a>
+        </div>
+        <div class="activity-list">
+          @for (item of recentActivity; track item.user) {
+            <div class="activity-item">
+              <div class="activity-avatar">{{ item.avatar }}</div>
+              <div class="activity-info">
+                <span class="activity-user">{{ item.user }}</span>
+                <span class="activity-action">{{ item.action }}</span>
+              </div>
+              <span class="activity-time">{{ item.time }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Top Pages -->
+      <div class="dash-card pages-card">
+        <div class="card-header">
+          <h3>Top Pages</h3>
+          <a class="card-link">Full report</a>
+        </div>
+        <div class="pages-list">
+          <div class="pages-header-row">
+            <span>Page</span>
+            <span>Views</span>
+            <span>Progress</span>
+          </div>
+          @for (page of topPages; track page.page) {
+            <div class="page-row">
+              <span class="page-name">{{ page.page }}</span>
+              <span class="page-views">{{ page.views | number }}</span>
+              <div class="page-progress">
+                <div class="page-progress-bar">
+                  <div class="page-progress-fill" [style.width.%]="page.percentage"></div>
+                </div>
+                <span class="page-percentage">{{ page.percentage }}%</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Donut Chart -->
+      <div class="dash-card donut-card">
+        <div class="card-header">
+          <h3>Traffic Sources</h3>
+        </div>
+        <div class="donut-chart">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--border)" stroke-width="24"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--primary)" stroke-width="24"
+              stroke-dasharray="176 264" stroke-dashoffset="0" stroke-linecap="round"
+              transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--secondary)" stroke-width="24"
+              stroke-dasharray="110 330" stroke-dashoffset="-176" stroke-linecap="round"
+              transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--success)" stroke-width="24"
+              stroke-dasharray="66 374" stroke-dashoffset="-286" stroke-linecap="round"
+              transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--warning)" stroke-width="24"
+              stroke-dasharray="44 396" stroke-dashoffset="-352" stroke-linecap="round"
+              transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="donut-center">
+            <span class="donut-total">24.8K</span>
+            <span class="donut-label">Visitors</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item"><span class="legend-dot" style="background: var(--primary)"></span>Organic (40%)</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--secondary)"></span>Direct (25%)</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--success)"></span>Social (15%)</div>
+          <div class="legend-item"><span class="legend-dot" style="background: var(--warning)"></span>Referral (10%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,141 @@
+<section class="services-hero">
+  <div class="services-hero-bg">
+    <div class="services-orb services-orb-1"></div>
+    <div class="services-orb services-orb-2"></div>
+  </div>
+  <div class="container services-hero-content">
+    <span class="section-badge">Pricing</span>
+    <h1 class="section-title">Simple, transparent <span class="gradient-text">pricing</span></h1>
+    <p class="section-subtitle" style="margin: 0 auto;">Choose the plan that fits your team. All plans include a 14-day free trial with no credit card required.</p>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="container">
+    <div class="pricing-toggle">
+      <span class="toggle-label active">Monthly</span>
+      <div class="toggle-switch">
+        <div class="toggle-knob"></div>
+      </div>
+      <span class="toggle-label">Annually <span class="toggle-badge">Save 20%</span></span>
+    </div>
+
+    <div class="pricing-grid">
+      @for (plan of plans; track plan.name) {
+        <div class="pricing-card" [class.popular]="plan.popular">
+          @if (plan.popular) {
+            <div class="popular-badge">Most Popular</div>
+          }
+          <div class="pricing-header">
+            <h3 class="plan-name">{{ plan.name }}</h3>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-value">{{ plan.price }}</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">{{ plan.description }}</p>
+          </div>
+          <ul class="plan-features">
+            @for (feature of plan.features; track feature) {
+              <li>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+          <a routerLink="/contact" class="btn" [class.btn-primary]="plan.popular" [class.btn-secondary]="!plan.popular" style="width: 100%;">{{ plan.cta }}</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Features Comparison -->
+<section class="comparison-section section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Compare</span>
+      <h2 class="section-title">All features at a <span class="gradient-text">glance</span></h2>
+    </div>
+    <div class="comparison-table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Starter</th>
+            <th class="highlight-col">Professional</th>
+            <th>Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Custom Dashboards</td>
+            <td>5</td>
+            <td class="highlight-col">Unlimited</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <td>Data Sources</td>
+            <td>10</td>
+            <td class="highlight-col">50</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <td>AI Insights</td>
+            <td><span class="table-no">-</span></td>
+            <td class="highlight-col"><span class="table-yes">&#10003;</span></td>
+            <td><span class="table-yes">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>API Access</td>
+            <td><span class="table-no">-</span></td>
+            <td class="highlight-col"><span class="table-yes">&#10003;</span></td>
+            <td><span class="table-yes">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>SSO / SAML</td>
+            <td><span class="table-no">-</span></td>
+            <td class="highlight-col"><span class="table-no">-</span></td>
+            <td><span class="table-yes">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>Dedicated Support</td>
+            <td><span class="table-no">-</span></td>
+            <td class="highlight-col"><span class="table-no">-</span></td>
+            <td><span class="table-yes">&#10003;</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section section" style="background: var(--surface-alt);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">Frequently asked <span class="gradient-text">questions</span></h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>Can I switch plans at any time?</h4>
+        <p>Yes, you can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is there a free trial?</h4>
+        <p>All plans come with a 14-day free trial. No credit card required to get started.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What happens to my data if I cancel?</h4>
+        <p>Your data remains accessible for 30 days after cancellation. You can export everything at any time.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do you offer discounts for nonprofits?</h4>
+        <p>Yes! We offer special pricing for nonprofits and educational institutions. Contact our sales team for details.</p>
+      </div>
+    </div>
+  </div>
+</section>

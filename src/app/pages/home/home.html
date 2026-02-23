@@ -1,0 +1,163 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid-pattern"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>Now with AI-Powered Insights</span>
+    </div>
+    <h1 class="hero-title">
+      Transform Your Data Into
+      <span class="gradient-text">Powerful Insights</span>
+    </h1>
+    <p class="hero-subtitle">
+      Nexus Analytics helps teams make data-driven decisions with real-time dashboards,
+      predictive analytics, and beautiful visualizations that tell the story behind your numbers.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/contact" class="btn btn-primary btn-lg">
+        Start Free Trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 3.5L11 8l-4.5 4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </a>
+      <a routerLink="/dashboard" class="btn btn-secondary btn-lg">
+        View Demo
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">10K+</span>
+        <span class="hero-stat-label">Active Users</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">98%</span>
+        <span class="hero-stat-label">Satisfaction</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">50M+</span>
+        <span class="hero-stat-label">Data Points</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trusted By -->
+<section class="trusted-section">
+  <div class="container">
+    <p class="trusted-label">Trusted by industry leaders</p>
+    <div class="trusted-logos">
+      @for (company of ['Acme Corp', 'Globex', 'Umbrella', 'Stark Ind', 'Wayne Ent']; track company) {
+        <div class="trusted-logo">
+          <span>{{ company }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Features</span>
+      <h2 class="section-title">Everything you need to <span class="gradient-text">scale your analytics</span></h2>
+      <p class="section-subtitle">Our platform provides a comprehensive suite of tools designed to help you collect, analyze, and act on your data.</p>
+    </div>
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <div class="feature-card">
+          <div class="feature-icon" [style.background]="feature.gradient">
+            <span class="feature-icon-emoji">{{ feature.icon }}</span>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-desc">{{ feature.description }}</p>
+          <a class="feature-link">
+            Learn more
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works section" style="background: var(--surface-alt);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">How It Works</span>
+      <h2 class="section-title">Get started in <span class="gradient-text">three simple steps</span></h2>
+      <p class="section-subtitle">Our streamlined onboarding process gets you from sign-up to insights in minutes.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-connector"></div>
+        <h3>Connect Your Data</h3>
+        <p>Integrate with your existing tools and databases. We support over 100+ data sources out of the box.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-connector"></div>
+        <h3>Build Dashboards</h3>
+        <p>Create stunning visualizations with our drag-and-drop builder. No coding required.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <h3>Get Insights</h3>
+        <p>Let our AI analyze patterns and surface actionable recommendations automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Metrics -->
+<section class="metrics-section section">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-value">3x</div>
+        <div class="metric-label">Faster Reporting</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width: 85%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">60%</div>
+        <div class="metric-label">Cost Reduction</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width: 60%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">99.9%</div>
+        <div class="metric-label">Uptime SLA</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width: 99%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">24/7</div>
+        <div class="metric-label">Expert Support</div>
+        <div class="metric-bar"><div class="metric-bar-fill" style="width: 100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+  </div>
+  <div class="container cta-content">
+    <h2>Ready to unlock your data's potential?</h2>
+    <p>Join thousands of companies already using Nexus Analytics to drive growth and make better decisions.</p>
+    <div class="cta-actions">
+      <a routerLink="/contact" class="btn btn-primary btn-lg">Get Started Free</a>
+      <a routerLink="/services" class="btn btn-secondary btn-lg" style="border-color: rgba(255,255,255,0.2); color: white;">View Pricing</a>
+    </div>
+  </div>
+</section>
